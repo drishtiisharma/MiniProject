@@ -1,118 +1,254 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{ _('Healthy Crop - CropScanAI') }}</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
-    /* Styles are unchanged */
-    .results-container { max-width: 1200px; margin: 2rem auto; padding: 0 20px; }
-    .result-card { background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); padding: 2rem; margin-bottom: 2rem; text-align: center; }
-    .result-header { display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; }
-    .result-icon { width: 70px; height: 70px; border-radius: 50%; background: #d4edda; display: flex; align-items: center; justify-content: center; margin-right: 1.5rem; }
-    .result-icon i { font-size: 2rem; color: #155724; }
-    .result-title { font-size: 1.8rem; color: #155724; margin: 0; }
-    .confidence-meter { margin: 1.5rem auto; max-width: 500px; }
-    .confidence-label { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
-    .meter-bar { height: 20px; background: #f1f1f1; border-radius: 10px; overflow: hidden; }
-    .meter-fill { height: 100%; background: linear-gradient(to right, #4CAF50, #2E7D32); border-radius: 10px; transition: width 1s ease-in-out; }
-    .uploaded-image { max-width: 600px; margin: 2rem auto; }
-    .uploaded-image img { width: 100%; border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); }
-    .image-label { text-align: center; margin-top: 0.5rem; font-weight: bold; }
-    .healthy-tips { background: #e8f5e9; border-left: 4px solid #4CAF50; padding: 1.5rem; margin: 2rem 0; border-radius: 4px; text-align: left; }
-    .healthy-tips h3 { color: #2E7D32; margin-top: 0; }
-    .action-buttons { display: flex; gap: 1rem; margin-top: 2rem; justify-content: center; flex-wrap: wrap; }
-    .btn-primary { background: #28a745; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.3s; }
-    .btn-primary:hover { background: #218838; }
-    .btn-secondary { background: #6c757d; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.3s; }
-    .btn-secondary:hover { background: #5a6268; }
-    .celebration { font-size: 3rem; margin: 1rem 0; animation: bounce 2s infinite; }
-    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-    @media (max-width: 768px) { .result-header { flex-direction: column; text-align: center; } .result-icon { margin-right: 0; margin-bottom: 1rem; } }
-  </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Healthy Crop - CropScanAI</title>
+    <!-- Your provided link tags -->
+    <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* All your provided CSS is here, unchanged */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fdfcfa;
+            background-image: radial-gradient(circle at 100% 0%, #d4f8e8 0%, transparent 35%),
+                              radial-gradient(circle at 0% 100%, #fdebd4 0%, transparent 40%);
+            margin: 0;
+            color: #444;
+            display: flex; /* Added for robust footer placement */
+            flex-direction: column; /* Added for robust footer placement */
+            min-height: 100vh; /* Ensures the body takes up at least the full screen height */
+        }
+        main {
+            flex-grow: 1; /* Allows the main content to push the footer down */
+        }
+        .page-container {
+            max-width: 1600px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        .view-toggle-nav {
+            display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem;
+            background-color: white; padding: 0.5rem; border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); max-width: 500px; margin-left: auto; margin-right: auto;
+        }
+        .toggle-btn {
+            padding: 0.8rem 1.5rem; border: none; background-color: transparent; color: #555;
+            font-weight: 500; font-size: 1rem; border-radius: 8px; cursor: pointer;
+            transition: all 0.3s ease; display: flex; align-items: center; gap: 0.5rem;
+        }
+        .toggle-btn.active {
+            background-color: #e8f5e9; color: #2e7d32; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .content-grid {
+            display: flex; gap: 2rem; align-items: flex-start;
+        }
+        .panel {
+            background: white; border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07); padding: 2.5rem;
+        }
+        .left-column, .right-column {
+            flex: 1 1 50%;
+            box-sizing: border-box;
+        }
+        .right-column {
+            position: sticky; top: 2rem;
+        }
+        .toggleable-view { display: none; }
+        .toggleable-view.active { display: block; }
+        .upload-area {
+            border: 2px dashed #ddd; border-radius: 12px; padding: 2.5rem;
+            text-align: center; cursor: pointer; transition: background-color 0.3s;
+        }
+        .upload-icon { font-size: 2.5rem; color: #f39c12; margin-bottom: 1rem; }
+        .symptoms-list h3 { font-size: 1.1rem; color: #333; margin: 2rem 0 1rem 0; }
+        .soil-params-panel h2, .image-symptoms-panel h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .soil-params-panel .subtitle { font-size: 0.9rem; color: #777; margin-bottom: 2rem; }
+        .param-slider { margin-bottom: 1.5rem; }
+        .param-label { display: flex; justify-content: space-between; font-weight: 500; margin-bottom: 0.5rem; }
+        input[type="range"].styled-slider {
+            -webkit-appearance: none; width: 100%; height: 8px; border-radius: 5px;
+            background: #e9ecef; outline: none; padding: 0; margin: 0; pointer-events: none;
+        }
+        input[type="range"].styled-slider::-webkit-slider-thumb {
+            -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%;
+            background: #e67e22; border: 4px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .analysis-results .alert-box.success { background-color: #e8f5e9; border: 1px solid #b8e0bb; }
+        .analysis-results .alert-icon.success { color: #27ae60; }
+        .analysis-results .alert-text.success h3 { color: #1e8449; }
+        .analysis-results h2 { font-size: 1.5rem; }
+        .analysis-results .subtitle { margin-top: -10px; color: #666; }
+        .alert-box {
+            border-radius: 12px; padding: 1.5rem; display: flex; align-items: center;
+            margin: 1.5rem 0 2rem 0;
+        }
+        .alert-icon { font-size: 1.8rem; margin-right: 1.5rem; }
+        .alert-text h3 { margin: 0 0 0.5rem 0; font-size: 1.3rem; }
+        .alert-text p { margin: 0; font-weight: 500; }
+        .recommendations h3 { font-size: 1.2rem; margin-bottom: 1rem; }
+        .recommendations ul { list-style-type: none; padding-left: 0; }
+        .recommendations li { position: relative; padding-left: 25px; margin-bottom: 0.8rem; line-height: 1.6; }
+        .recommendations li::before {
+            content: '•'; position: absolute; left: 0; color: #27ae60;
+            font-size: 1.5rem; line-height: 1rem;
+        }
+        .action-buttons {
+            display: flex; gap: 1rem; margin-top: 2.5rem; padding-bottom: 2rem;
+            justify-content: center; flex-wrap: wrap;
+        }
+        .action-buttons button {
+            padding: 0.8rem 1.5rem; border-radius: 8px; cursor: pointer;
+            font-weight: bold; font-size: 0.95rem; transition: all 0.3s;
+            border: none; display: flex; align-items: center; gap: 0.5rem;
+        }
+        .btn-primary { background: #28a745; color: white; }
+        .btn-primary:hover { background: #218838; }
+        .btn-secondary { background: #6c757d; color: white; }
+        .btn-secondary:hover { background: #5a6268; }
+        .btn-outline {
+            background: transparent; color: #8e44ad;
+            border: 2px solid #8e44ad;
+        }
+        .btn-outline:hover { background: #8e44ad; color: white; }
+        @media (max-width: 992px) {
+            .content-grid { flex-direction: column; }
+            .right-column { position: static; }
+        }
+    </style>
 </head>
 <body>
 
-  <div class="top-header">
-    <div class="site-name">🌾 CropScanAI</div>
-    <nav class="nav-links">
-      <a href="{{ url_for('home') }}">{{ _('HOME') }}</a>
-      <a href="{{ url_for('about_ergot') }}">{{ _('ABOUT ERGOT') }}</a>
-      <a href="{{ url_for('identify') }}">{{ _('IDENTIFY') }}</a>
-      <a href="{{ url_for('faq') }}">{{ _('FAQs') }}</a>
-      {% if session.get('language', 'en') == 'en' %}
-        <a href="{{ url_for('set_language', language='hi') }}">हिन्दी</a>
-      {% else %}
-        <a href="{{ url_for('set_language', language='en') }}">ENGLISH</a>
-      {% endif %}
-    </nav>
-  </div>
+    <!-- 1. HEADER / BASE FILE GOES HERE -->
+    {% include 'base.html' %}
 
-  <div class="results-container">
-    <div class="result-card">
-      <div class="result-header">
-        <div class="result-icon">
-          <i class="fas fa-check-circle"></i>
+    <!-- 2. MAIN CONTENT WRAPPER -->
+    <main>
+        <div class="page-container">
+            <!-- TOP TOGGLE NAVIGATION -->
+            <div class="view-toggle-nav">
+                <button class="toggle-btn active" onclick="switchView('image-symptoms')">
+                    <i class="fas fa-image"></i> Image & Symptoms
+                </button>
+                <button class="toggle-btn" onclick="switchView('soil-analysis')">
+                    <i class="fas fa-seedling"></i> Soil Analysis
+                </button>
+            </div>
+
+            <!-- TWO-COLUMN CONTENT GRID -->
+            <div class="content-grid">
+                <!-- LEFT COLUMN (Toggleable) -->
+                <div class="left-column panel">
+                    <!-- View 1: Image & Symptoms -->
+                    <div id="image-symptoms" class="toggleable-view active">
+                        <h2>Image & Symptoms</h2>
+                        <p style="margin-top: -5px; margin-bottom: 1.5rem;">Drag and drop your image, or click to select.</p>
+                        <div class="upload-area">
+                            <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                            <img src="{{ url_for('static', filename='uploads/' + filename) }}" alt="Your uploaded image" style="max-width: 25%; border-radius: 8px;">
+                        </div>
+                        <div class="symptoms-list">
+                            <h3>Observed Symptoms</h3>
+                            <p style="color: #666;">No disease symptoms were detected in the sample.</p>
+                        </div>
+                    </div>
+
+                    <!-- View 2: Soil Analysis -->
+                    <div id="soil-analysis" class="toggleable-view">
+                        <h2>Soil Health Parameters</h2>
+                        <p class="subtitle">पोषक तत्वों के लिए अपने मिट्टी परीक्षण परिणामों (पीपीएम) से मेल खाने के लिए स्लाइडर समायोजित करें।</p>
+                        <div class="param-slider">
+                            <div class="param-label"><span>pH Level:</span><span>6.8</span></div>
+                            <input type="range" class="styled-slider" min="0" max="14" value="6.8" step="0.1">
+                        </div>
+                        <div class="param-slider">
+                            <div class="param-label"><span>Nitrogen (N) ppm:</span><span>180</span></div>
+                            <input type="range" class="styled-slider" min="0" max="300" value="180" step="1">
+                        </div>
+                        <div class="param-slider">
+                            <div class="param-label"><span>Phosphorus (P) ppm:</span><span>55</span></div>
+                            <input type="range" class="styled-slider" min="0" max="100" value="55" step="1">
+                        </div>
+                        <div class="param-slider">
+                            <div class="param-label"><span>Potassium (K) ppm:</span><span>290</span></div>
+                            <input type="range" class="styled-slider" min="0" max="400" value="290" step="1">
+                        </div>
+                        <div class="param-slider">
+                            <div class="param-label"><span>Organic Matter %:</span><span>3.5</span></div>
+                            <input type="range" class="styled-slider" min="0" max="10" value="3.5" step="0.1">
+                        </div>
+                        <div class="param-slider">
+                            <div class="param-label"><span>Moisture %:</span><span>65</span></div>
+                            <input type="range" class="styled-slider" min="0" max="100" value="65" step="1">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN (Static) -->
+                <div class="right-column panel">
+                    <div class="analysis-results">
+                        <h2>Analysis Results</h2>
+                        <p class="subtitle">Based on the provided data.</p>
+                        <div class="alert-box success">
+                            <div class="alert-icon success"><i class="fas fa-check-circle"></i></div>
+                            <div class="alert-text success">
+                                <h3>Healthy Crop Detected</h3>
+                                <p>Health Confidence: 98%</p>
+                            </div>
+                        </div>
+                        <div class="recommendations">
+                            <h3>Tips to Keep Your Crop Healthy</h3>
+                            <ul>
+                                <li>Continue monitoring crops for early signs of disease.</li>
+                                <li>Practice crop rotation to maintain soil health.</li>
+                                <li>Ensure proper spacing for good air circulation.</li>
+                                <li>Use certified disease-free seeds for planting.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACTION BUTTONS MOVED OUTSIDE MAIN CONTAINER FOR CENTERING -->
+            <div class="action-buttons">
+                <button class="btn-primary" onclick="window.location.href='{{ url_for('identify') }}'">
+                    <i class="fas fa-redo"></i> Scan Another Image
+                </button>
+                <button class="btn-secondary" onclick="window.location.href='{{ url_for('about_ergot') }}'">
+                    <i class="fas fa-book"></i> Learn More About Ergot
+                </button>
+                <button class="btn-outline" onclick="window.print()">
+                    <i class="fas fa-print"></i> Print This Report
+                </button>
+            </div>
         </div>
-        <h1 class="result-title">{{ _('Healthy Crop Detected!') }}</h1>
-      </div>
-      
-      <div class="celebration">🎉</div>
-      
-      <p>{{ _('Great news! Our AI analysis has found') }} <strong>{{ _('no signs of ergot infection') }}</strong> {{ _('in your pearl millet sample.') }}</p>
-      
-      <div class="confidence-meter">
-        <div class="confidence-label">
-          <span>{{ _('Health Confidence:') }}</span>
-          <span id="confidence-value">{{ confidence }}%</span>
-        </div>
-        <div class="meter-bar">
-          <div class="meter-fill" id="confidence-meter" style="width: {{ confidence }}%;"></div>
-        </div>
-      </div>
-      
-      <div class="uploaded-image">
-        <img src="{{ url_for('static', filename='uploads/' + filename) }}" alt="Your healthy millet">
-        <div class="image-label">{{ _('Your Healthy Millet') }}</div>
-      </div>
-      
-      <div class="healthy-tips">
-        <h3>{{ _('Tips to Keep Your Crop Healthy') }}</h3>
-        <ul>
-          <li>{{ _('Continue monitoring your crops regularly for early signs of disease') }}</li>
-          <li>{{ _('Practice crop rotation to maintain soil health') }}</li>
-          <li>{{ _('Ensure proper spacing between plants for good air circulation') }}</li>
-          <li>{{ _('Use certified disease-free seeds for planting') }}</li>
-          <li>{{ _('Maintain proper irrigation practices to avoid waterlogging') }}</li>
-        </ul>
-      </div>
-      
-      <div class="action-buttons">
-        <button class="btn-primary" onclick="window.location.href='{{ url_for('identify') }}'">
-          <i class="fas fa-redo"></i> {{ _('Scan Another Image') }}
-        </button>
-        <button class="btn-secondary" onclick="window.location.href='{{ url_for('about_ergot') }}'">
-          <i class="fas fa-book"></i> {{ _('Learn About Ergot') }}
-        </button>
-      </div>
-    </div>
-  </div>
+    </main>
 
-{% include 'footer.html' %}
+    <!-- 3. FOOTER FILE GOES HERE -->
+    {% include 'footer.html' %}
 
-  <script>
-    // Simple animation for the confidence meter
-    document.addEventListener('DOMContentLoaded', function() {
-      const meterFill = document.getElementById('confidence-meter');
-      meterFill.style.width = '0';
-      
-      setTimeout(() => {
-        meterFill.style.width = '{{ confidence }}%';
-      }, 300);
-    });
-  </script>
+    <script>
+        function switchView(viewName) {
+            document.querySelectorAll('.toggleable-view').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(viewName).classList.add('active');
+            document.querySelector(`.toggle-btn[onclick="switchView('${viewName}')"]`).classList.add('active');
+        }
 
+        function colorAllSliders() {
+            const sliders = document.querySelectorAll('.styled-slider');
+            sliders.forEach(slider => {
+                const min = slider.min || 0;
+                const max = slider.max || 100;
+                const value = slider.value;
+                const fillPercentage = ((value - min) / (max - min)) * 100;
+                const fillColor = '#e67e22';
+                const trackColor = '#e9ecef';
+                slider.style.background = `linear-gradient(to right, ${fillColor} ${fillPercentage}%, ${trackColor} ${fillPercentage}%)`;
+            });
+        }
+        document.addEventListener('DOMContentLoaded', colorAllSliders);
+    </script>
 </body>
 </html>
