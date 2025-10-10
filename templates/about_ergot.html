@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Ergot</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/about_ergot.css') }}">
+</head>
+<body>
+    
+  {% include 'base.html' %}
+
+  <div class="hero-section">
+    <div class="hero-content">
+      <h1>Ergot Disease: Comprehensive Guide</h1>
+      <p>A detailed overview of ergot fungus (Claviceps purpurea), its impact on cereal crops, health implications, and evidence-based management strategies for agricultural professionals.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    
+    <!-- Overview Section -->
+    <section class="section">
+      <div class="section-header">
+        <i class="fas fa-book-open"></i>
+        <h2>Disease Overview</h2>
+      </div>
+      
+      <div class="full-width-card">
+        <div class="image-content">
+          <div class="image-wrapper">
+            <img src="https://plantvillage-production-new.s3.amazonaws.com/image/62773/file/default-a803c3a647a97a4fbf59d5e449fb53d9.png" alt="Ergot infected grain">
+          </div>
+          <div class="text-content">
+            <h3>Understanding Ergot</h3>
+            <p>Ergot is a serious fungal disease caused by <em>Claviceps purpurea</em> and related species. The fungus infects the flowers of cereals and grasses, replacing developing grains with dark, elongated structures called sclerotia. These sclerotia contain toxic alkaloids that pose significant risks to human and animal health.</p>
+            <p>The disease has been documented throughout history, responsible for numerous epidemics of ergotism in humans and livestock. Modern agricultural practices and regulatory standards have significantly reduced these risks, though ergot remains an important concern in crop production.</p>
+            <p><strong>Primary hosts:</strong> Rye, wheat, barley, oats, triticale, and various wild and cultivated grasses including pearl millet.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <div class="content-card">
+          <h3><i class="fas fa-microscope"></i> Scientific Classification</h3>
+          <p><strong>Kingdom:</strong> Fungi<br>
+          <strong>Phylum:</strong> Ascomycota<br>
+          <strong>Class:</strong> Sordariomycetes<br>
+          <strong>Order:</strong> Hypocreales<br>
+          <strong>Family:</strong> Clavicipitaceae<br>
+          <strong>Genus:</strong> Claviceps</p>
+        </div>
+        
+        <div class="content-card">
+          <h3><i class="fas fa-map-marked-alt"></i> Geographic Distribution</h3>
+          <p>Ergot occurs worldwide in temperate and subtropical regions. Most prevalent in areas with cool, moist conditions during the flowering period of susceptible crops. Major concerns exist in Europe, North America, parts of Asia, and temperate regions of South America and Africa.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Disease Cycle Section -->
+    <section class="section">
+      <div class="section-header">
+        <i class="fas fa-sync-alt"></i>
+        <h2>Disease Cycle & Infection Process</h2>
+      </div>
+
+      <div class="full-width-card">
+  <div class="image-content">
+    <div class="text-content">
+      <h3>Infection Mechanism</h3>
+      <p>Ergot follows a dual reproductive cycle. Sclerotia survive in soil or grain, germinate in spring, and release ascospores that infect flowers.</p>
+      <ul>
+        <li><i class="fas fa-arrow-right"></i><strong>Primary infection:</strong> Wind-borne ascospores infect stigmas of open flowers.</li>
+        <li><i class="fas fa-arrow-right"></i><strong>Honeydew stage:</strong> Infected florets ooze sugary liquid containing conidia.</li>
+        <li><i class="fas fa-arrow-right"></i><strong>Secondary spread:</strong> Conidia spread via insects, rain, or contact.</li>
+        <li><i class="fas fa-arrow-right"></i><strong>Sclerotial stage:</strong> Ovaries turn into dark, hard sclerotia.</li>
+        <li><i class="fas fa-arrow-right"></i><strong>Overwintering:</strong> Sclerotia persist in soil and germinate next season.</li>
+      </ul>
+    </div>
+    <div class="image-wrapper">
+      <img src="https://www.mdpi.com/toxins/toxins-07-00659/article_deploy/html/images/toxins-07-00659-g001.png" alt="Fungal lifecycle">
+    </div>
+  </div>
+</div>
+
+
+      <section>
+  <div class="stages-grid">
+    
+    <div class="stage-card">
+      <div class="stage-number">1</div>
+      <h4>Early Stage: Honeydew</h4>
+      <div class="stage-image">
+        <img src="https://cropwatch.unl.edu/sites/unl.edu.ianr.extension.cropwatch/files/media/image/Sphaecelia.jpg" alt="Honeydew stage of ergot">
+      </div>
+      <p>Infected florets exude sweet, sticky honeydew containing conidia. This stage is critical for disease spread through insects and splashing rain.</p>
+    </div>
+
+    <div class="stage-card">
+      <div class="stage-number">2</div>
+      <h4>Mid Stage: Sclerotia Development</h4>
+      <div class="stage-image">
+        <img src="https://www.cabidigitallibrary.org/cms/10.1079/cabicompendium.13788/asset/9bd24c1c-0c2c-4866-b3a4-b0b8bc74c952/assets/graphic/pemill12.jpg" alt="Developing sclerotia on cereal heads">
+      </div>
+      <p>Honeydew production ceases as the fungus begins forming sclerotia. Purple-black fungal tissue becomes visible, gradually hardening.</p>
+    </div>
+
+    <div class="stage-card">
+      <div class="stage-number">3</div>
+      <h4>Late Stage: Mature Sclerotia</h4>
+      <div class="stage-image">
+        <img src="https://www.cabidigitallibrary.org/cms/10.1079/cabicompendium.13788/asset/3513a014-2374-4fd0-8244-3c9210fc154e/assets/graphic/clavfu02.jpeg" alt="Mature sclerotia replacing grains">
+      </div>
+      <p>Hard, dark sclerotia fully replace the grain. These structures contain concentrated alkaloids and fall to the ground or are harvested with grain.</p>
+    </div>
+
+  </div>
+</section>
+
+
+    <!-- Environmental Conditions -->
+    <section class="section">
+      <div class="section-header">
+        <i class="fas fa-cloud-rain"></i>
+        <h2>Favorable Environmental Conditions</h2>
+      </div>
+
+      <div class="info-list">
+        <div class="info-item">
+          <i class="fas fa-temperature-low info-item-icon"></i>
+          <div class="info-item-content">
+            <h4>Temperature Requirements</h4>
+            <p>Optimal development occurs at 15-20°C (59-68°F). Cool temperatures during flowering significantly increase infection rates. Temperatures above 28°C (82°F) generally suppress disease development.</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <i class="fas fa-tint info-item-icon"></i>
+          <div class="info-item-content">
+            <h4>Moisture & Humidity</h4>
+            <p>High humidity (>70%) and frequent rainfall or dew during flowering promote spore germination and honeydew production. Extended wet periods coinciding with anthesis create ideal infection conditions.</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <i class="fas fa-leaf info-item-icon"></i>
+          <div class="info-item-content">
+            <h4>Host Susceptibility</h4>
+            <p>Open-pollinated crops (especially rye) are most susceptible. Hybrid varieties with better floret closure show reduced infection. Prolonged flowering periods increase exposure to inoculum.</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <i class="fas fa-seedling info-item-icon"></i>
+          <div class="info-item-content">
+            <h4>Crop Management Factors</h4>
+            <p>Dense canopies with poor air circulation, excessive nitrogen fertilization promoting late flowering, and proximity to contaminated fields or wild grass hosts increase disease risk.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Health Impact Section -->
+    <section class="section">
+      <div class="section-header">
+        <i class="fas fa-exclamation-triangle"></i>
+        <h2>Health & Economic Impacts</h2>
+      </div>
+
+      <div class="danger-grid">
+        <div class="danger-card">
+          <h4><i class="fas fa-user-injured"></i> Human Health</h4>
+          <p>Consumption of ergot-contaminated grain causes ergotism, presenting in two forms:</p>
+          <ul>
+            <li>Gangrenous ergotism: vasoconstriction leading to gangrene, blackened extremities</li>
+            <li>Convulsive ergotism: neurological symptoms including seizures, hallucinations, psychosis</li>
+            <li>Chronic effects: reproductive problems, immune suppression</li>
+            <li>Historical epidemics: "St. Anthony's Fire" in medieval Europe</li>
+          </ul>
+        </div>
+        
+        <div class="danger-card">
+          <h4><i class="fas fa-paw"></i> Livestock Impact</h4>
+          <p>Ergot alkaloids severely affect grazing animals and livestock fed contaminated feed:</p>
+          <ul>
+            <li>Reduced feed intake and weight loss</li>
+            <li>Reproductive failures: abortions, reduced fertility, agalactia</li>
+            <li>Gangrene of extremities (tail, ears, hooves)</li>
+            <li>Hyperthermia and heat stress intolerance</li>
+            <li>Death in severe cases</li>
+          </ul>
+        </div>
+        
+        <div class="danger-card">
+          <h4><i class="fas fa-chart-line"></i> Economic Consequences</h4>
+          <p>Ergot contamination has substantial economic implications:</p>
+          <ul>
+            <li>Grain rejection at >0.05% contamination (EU standard)</li>
+            <li>Price penalties for contaminated lots</li>
+            <li>Complete loss of feed and food value</li>
+            <li>Cleaning and sorting costs</li>
+            <li>Market access restrictions</li>
+            <li>Reduced crop yields</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Symptoms Section -->
+    <section class="section">
+      <div class="section-header">
+        <i class="fas fa-search"></i>
+        <h2>Identification & Symptoms</h2>
+      </div>
+
+      <div class="full-width-card">
+        <h3>Field Recognition</h3>
+        <div class="info-list">
+          <div class="info-item">
+            <i class="fas fa-eye info-item-icon"></i>
+            <div class="info-item-content">
+              <h4>Early Detection Signs</h4>
+              <p>Look for glistening honeydew droplets on flowers during anthesis. The sticky substance may attract insects and may have a slightly sweet odor. Individual florets appear discolored or damaged.</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-circle info-item-icon"></i>
+            <div class="info-item-content">
+              <h4>Mature Sclerotia Characteristics</h4>
+              <p>Sclerotia are dark purple to black, hard, elongated structures (5-50mm long) protruding from heads. They are significantly larger than normal grain, curved or horn-shaped, and have a rough exterior surface.</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-globe info-item-icon"></i>
+            <div class="info-item-content">
+              <h4>Distribution Patterns</h4>
+              <p>Infection typically appears scattered throughout fields but may be concentrated in low-lying areas with poor drainage, field edges near wild grasses, or areas with extended flowering due to uneven maturity.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Management Section -->
+    <section class="section">
+      <div class="section-header">
+        <i class="fas fa-tasks"></i>
+        <h2>Integrated Management Strategies</h2>
+      </div>
+
+      <div class="prevention-grid">
+        <div class="prevention-card">
+          <h4><i class="fas fa-tractor"></i> Cultural Practices</h4>
+          <ul>
+            <li>Deep plowing to bury sclerotia (>10cm depth)</li>
+            <li>Crop rotation with non-susceptible crops</li>
+            <li>Delayed planting to avoid high-risk flowering periods</li>
+            <li>Mow wild grass hosts near fields before flowering</li>
+            <li>Ensure uniform crop maturity through proper spacing</li>
+            <li>Avoid excessive nitrogen late in season</li>
+          </ul>
+        </div>
+        
+        <div class="prevention-card">
+          <h4><i class="fas fa-shield-alt"></i> Resistant Varieties</h4>
+          <ul>
+            <li>Use hybrid varieties with better floret closure</li>
+            <li>Select varieties with shorter flowering periods</li>
+            <li>Choose cultivars bred for ergot resistance</li>
+            <li>Consider male-sterile lines carefully (higher risk)</li>
+            <li>Maintain variety purity to ensure uniform flowering</li>
+          </ul>
+        </div>
+        
+        <div class="prevention-card">
+          <h4><i class="fas fa-spray-can"></i> Chemical Control</h4>
+          <ul>
+            <li>Fungicide application at early flowering (10% anthesis)</li>
+            <li>Repeat applications during extended flowering</li>
+            <li>Products: azoxystrobin, prothioconazole, tebuconazole</li>
+            <li>Timing is critical - preventive rather than curative</li>
+            <li>Monitor weather forecasts for high-risk periods</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="prevention-grid" style="margin-top: 2rem;">
+        <div class="prevention-card">
+          <h4><i class="fas fa-certificate"></i> Seed & Grain Management</h4>
+          <ul>
+            <li>Use certified, ergot-free seed</li>
+            <li>Clean harvesting equipment between fields</li>
+            <li>Segregate contaminated lots immediately</li>
+            <li>Test grain for ergot content before storage/sale</li>
+            <li>Never use contaminated grain for seed</li>
+          </ul>
+        </div>
+        
+        <div class="prevention-card">
+          <h4><i class="fas fa-cogs"></i> Mechanical Cleaning</h4>
+          <ul>
+            <li>Size-based separation (sclerotia larger than grain)</li>
+            <li>Gravity tables exploit density differences</li>
+            <li>Color sorting technology for large operations</li>
+            <li>Multiple cleaning passes for thorough removal</li>
+            <li>Regular equipment calibration and maintenance</li>
+          </ul>
+        </div>
+        
+        <div class="prevention-card">
+          <h4><i class="fas fa-clipboard-check"></i> Monitoring & Scouting</h4>
+          <ul>
+            <li>Scout fields weekly during flowering</li>
+            <li>Record infection levels and locations</li>
+            <li>Monitor wild grass hosts in field margins</li>
+            <li>Track weather conditions during critical periods</li>
+            <li>Maintain field history records</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Regulatory Standards -->
+    <!-- Regulatory Standards -->
+<section class="section">
+  <div class="section-header">
+    <i class="fas fa-balance-scale"></i>
+    <h2>Regulatory Standards & Tolerances — Pearl Millet Ergot</h2>
+  </div>
+
+  <div class="stats-banner">
+    <div class="stat-item">
+      <h3>0.02%</h3>
+      <p>Seed Certification Limit (India)</p>
+    </div>
+    <div class="stat-item">
+      <h3>0.05%</h3>
+      <p>FAO/WHO Recommended Maximum</p>
+    </div>
+    <div class="stat-item">
+      <h3>0.10%</h3>
+      <p>Food Grain Tolerance</p>
+    </div>
+    <div class="stat-item">
+      <h3>0.30%</h3>
+      <p>Feed Grade Maximum</p>
+    </div>
+  </div>
+</section>
+
+         
+
+      <div class="full-width-card">
+        <h3>Testing & Compliance</h3>
+        <p>Regular testing of grain lots is essential for compliance with food safety regulations. Standard methods include visual inspection, flotation tests, and laboratory analysis for alkaloid content. Testing should occur at harvest, during storage, and before market delivery. Documentation of test results is critical for traceability and liability management.</p>
+      </div>
+    </section>
+
+  </div>
+
+</body>
+</html>
