@@ -1,82 +1,258 @@
+/* Variables */
+:root {
+  --golden-primary: #FFD700;
+  --golden-secondary: #B8860B;
+  --golden-deep: #704214;
+  --golden-light: #FFF3D4;
+  --golden-gradient: linear-gradient(135deg, var(--golden-primary), var(--golden-secondary));
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --card-shadow: 0 8px 32px rgba(255, 215, 0, 0.15);
+}
+
 /* WRAPPER */
 .steps-wrapper {
+  display: -webkit-flex;
+  display: -ms-flexbox;
   display: flex;
+  -webkit-justify-content: center;
+  -ms-flex-pack: center;
   justify-content: center;
-  padding: 80px 20px;
+  -webkit-align-items: center;
+  -ms-flex-align: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 120px 20px;
+  background: #0a0a0a;
+  background: linear-gradient(to bottom, #0a0a0a, #1a1a1a);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.steps-wrapper::before,
+.steps-wrapper::after {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: var(--golden-gradient);
+  -webkit-filter: blur(100px);
+  filter: blur(100px);
+  opacity: 0.1;
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.steps-wrapper::before {
+  top: -50px;
+  left: -50px;
+  -webkit-animation: floatElement 8s infinite alternate;
+  animation: floatElement 8s infinite alternate;
+}
+
+.steps-wrapper::after {
+  bottom: -50px;
+  right: -50px;
+  -webkit-animation: floatElement 8s infinite alternate-reverse;
+  animation: floatElement 8s infinite alternate-reverse;
 }
 
 /* MAIN PARENT CARD */
 .steps-main-card {
-  background: linear-gradient(90deg, #ffb347, #ffcc33); /* orange-yellow like your image */
-  padding: 50px 50px;
-  border-radius: 80px;
-  max-width: 1200px;
+  background: var(--golden-secondary);
+  background: -webkit-linear-gradient(145deg, var(--golden-secondary), var(--golden-primary));
+  background: linear-gradient(145deg, var(--golden-secondary), var(--golden-primary));
+  padding: 80px 60px;
+  border-radius: 50px;
+  max-width: 1400px;
   width: 100%;
-  text-align: center;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
-  padding-bottom: 50px;
+  position: relative;
+  z-index: 1;
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+
+.steps-main-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.15);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  z-index: -1;
 }
 
 .steps-main-card .section-title {
-  font-size: 2rem;
-  margin-bottom: 40px;
-  color: #111;
+  font-size: 3.5rem;
+  font-weight: 800;
+  background: -webkit-linear-gradient(right, #111, #333);
+  background: linear-gradient(to right, #111, #333);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 80px;
+  text-align: center;
+  position: relative;
+}
+
+.steps-main-card .section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  -webkit-transform: translateX(-50%);
+  transform: translateX(-50%);
+  width: 120px;
+  height: 4px;
+  background: var(--golden-gradient);
+  border-radius: 2px;
 }
 
 /* FLEX LAYOUT FOR SUBCARDS */
 .steps-subcards {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 40px;
+  padding: 20px;
 }
 
 /* SUBCARDS */
 .step-subcard {
-  background: rgba(255, 255, 255, 0.15); /* translucent */
-  backdrop-filter: blur(12px);
+  background: var(--glass-bg);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255,255,255,0.3);
-  border-radius: 15px;
-  padding: 25px 20px;
-  width: 250px;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 25px;
+  padding: 40px;
+  -webkit-transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
 }
 
-/* Hover lift effect */
-.step-subcard:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+.step-subcard:hover,
+.step-subcard:focus-visible {
+  -webkit-transform: translateY(-15px) scale(1.02);
+  transform: translateY(-15px) scale(1.02);
+  border-color: var(--golden-primary);
+  box-shadow: 0 20px 50px rgba(255, 215, 0, 0.3);
+}
+
+.step-subcard:focus-visible {
+  outline: 2px solid var(--golden-primary);
+  outline-offset: 2px;
 }
 
 /* ICON */
 .step-icon {
-  width: 70px;
-  height: 70px;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 30px;
+  background: var(--golden-gradient);
   border-radius: 50%;
-  background: rgba(255,255,255,0.25);
-  margin: 0 auto 15px auto;
+  display: -webkit-flex;
+  display: -ms-flexbox;
   display: flex;
+  -webkit-align-items: center;
+  -ms-flex-align: center;
   align-items: center;
+  -webkit-justify-content: center;
+  -ms-flex-pack: center;
   justify-content: center;
-  backdrop-filter: blur(8px);
-  border:rgba(255,255,255,0.25);
+  position: relative;
+  -webkit-transition: all 0.5s ease;
+  transition: all 0.5s ease;
 }
 
 .step-icon img {
-  width: 35px;
-  height: 35px;
+  width: 50px;
+  height: 50px;
+  -webkit-filter: brightness(0) invert(1);
+  filter: brightness(0) invert(1);
+  -webkit-transition: transform 0.5s ease;
+  transition: transform 0.5s ease;
 }
 
-/* TEXT (opaque, not translucent) */
+.step-subcard:hover .step-icon {
+  -webkit-transform: scale(1.1) rotate(10deg);
+  transform: scale(1.1) rotate(10deg);
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+}
+
+.step-subcard:hover .step-icon img {
+  -webkit-transform: scale(1.2);
+  transform: scale(1.2);
+}
+
+/* TEXT */
 .step-subcard h3 {
-  font-size: 1.2rem;
-  color: black; /* crisp white */
-  margin-bottom: 10px;
+  font-size: 1.8rem;
+  color: var(--golden-deep);
+  margin-bottom: 20px;
+  font-weight: 700;
+  -webkit-transition: color 0.3s ease;
+  transition: color 0.3s ease;
 }
 
 .step-subcard p {
-  font-size: 0.95rem;
-  color: #4f4a4a; /* lighter gray-white */
+  color: #333;
+  line-height: 1.8;
+  font-size: 1.1rem;
+}
+
+/* Animations */
+@-webkit-keyframes floatElement {
+  0% { -webkit-transform: translate(0, 0) rotate(0deg); }
+  100% { -webkit-transform: translate(20px, -20px) rotate(10deg); }
+}
+
+@keyframes floatElement {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(20px, -20px) rotate(10deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steps-wrapper::before,
+  .steps-wrapper::after,
+  .step-subcard,
+  .step-icon,
+  .step-icon img {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 1200px) {
+  .steps-main-card {
+    padding: 60px 40px;
+  }
+  
+  .section-title {
+    font-size: 3rem;
+    margin-bottom: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .steps-wrapper {
+    padding: 80px 15px;
+  }
+
+  .steps-main-card {
+    padding: 40px 20px;
+    border-radius: 30px;
+  }
+
+  .section-title {
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+  }
+
+  .steps-subcards {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
 }
